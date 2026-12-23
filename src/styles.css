@@ -58,8 +58,8 @@ a{color:var(--accent)}
 .tab.on .dot{background:var(--accent)}
 
 /* ---------- shell + explorer ---------- */
-.shell{display:flex;align-items:flex-start;flex:1 1 auto}
-.tree{position:sticky;top:52px;width:250px;flex:0 0 250px;height:calc(100vh - 52px);overflow-y:auto;background:var(--panel);border-right:1px solid var(--line);padding:18px 0 44px}
+.shell{display:flex;align-items:flex-start;flex:1 1 auto;background:linear-gradient(to right,var(--panel) 0 250px,transparent 250px)}
+.tree{position:sticky;top:52px;width:250px;flex:0 0 250px;height:calc(100vh - 86px);overflow-y:auto;background:var(--panel);border-right:1px solid var(--line);padding:18px 0 44px}
 .tree-h{margin:0 0 10px;padding:0 20px;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);font-weight:600}
 .tree nav{display:flex;flex-direction:column;gap:2px}
 .f{
