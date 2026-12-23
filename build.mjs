@@ -46,7 +46,6 @@ const tree = [
   treeProjects,
   '        <a class="f" href="#skills"><span class="i g" aria-hidden="true"></span>skills.md</a>',
   '        <a class="f" href="#training"><span class="i o" aria-hidden="true"></span>training.md</a>',
-  '        <a class="f" href="#now"><span class="i g" aria-hidden="true"></span>building-now.md</a>',
   '        <a class="f" href="#contact"><span class="i o" aria-hidden="true"></span>contact.md</a>',
 ].join('\n');
 
@@ -128,7 +127,7 @@ ${p.my_part ? `            <p class="mine"><span class="mine-k">My part</span>${
   .join('\n');
 
 /* ------------------------------------------------------------------ *
- * Practices, skills, training, building
+ * Practices, skills, training
  * ------------------------------------------------------------------ */
 const practices = (site.practices.items || [])
   .map((it) => `          <li>\n            <h3>${esc(it.title)}</h3>\n            <p>${esc(it.detail)}</p>\n          </li>`)
@@ -144,10 +143,6 @@ const credentials = (site.training.items || [])
             <p class="detail">${esc(c.detail)}</p>
           </li>`
   )
-  .join('\n');
-
-const building = (site.building.items || [])
-  .map((b) => `          <li>\n            <span class="when">${esc(b.date)}</span>\n            <span class="what">${esc(b.text)}</span>\n          </li>`)
   .join('\n');
 
 /* ------------------------------------------------------------------ *
@@ -236,9 +231,6 @@ const tokens = {
   TRAINING_TITLE: esc(site.training.title),
   TRAINING_LEDE: esc(site.training.lede),
   CREDENTIALS: credentials,
-  BUILDING_TITLE: esc(site.building.title),
-  BUILDING_LEDE: esc(site.building.lede),
-  BUILDING: building,
   CONTACT_TITLE: esc(site.contact.title),
   CONTACT_SENTENCE: esc(site.contact.sentence),
   CONTACT_ROWS: contactRows,

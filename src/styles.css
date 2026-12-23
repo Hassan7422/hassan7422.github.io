@@ -214,13 +214,6 @@ a{color:var(--accent)}
 .cred .org::before{content:"· ";color:#5b7186}
 .cred .detail{margin-top:5px;font-size:13.5px;line-height:1.6;color:var(--muted);max-width:62ch}
 
-/* ---------- building now ---------- */
-.now-list{list-style:none;display:flex;flex-direction:column;gap:2px}
-.now-list li{display:flex;gap:18px;flex-wrap:wrap;padding:12px 0;border-top:1px solid var(--line)}
-.now-list li:last-child{border-bottom:1px solid var(--line)}
-.now-list .when{flex:0 0 132px;font-family:var(--mono);font-size:11.5px;color:#8fb4f7}
-.now-list .what{flex:1 1 260px;font-size:14px;color:#c6d5e4}
-
 /* ---------- contact ---------- */
 .contact{background:var(--panel2);border:1px solid var(--line);border-radius:var(--r);padding:24px}
 .contact-line{font-size:16px;line-height:1.6;color:#dbe7f5;max-width:56ch}
@@ -276,7 +269,6 @@ a{color:var(--accent)}
   .contact{padding:18px 16px}
   .contact-rows{grid-template-columns:1fr;gap:4px 0}
   .contact-rows dd{margin-bottom:10px}
-  .now-list .when{flex-basis:100%}
   .exp-body{padding-right:0}
   .dgram .box{font-size:11px}
 }

@@ -193,28 +193,6 @@ content:
                 label: Image description
                 type: string
 
-      - name: building
-        label: Building now
-        type: object
-        fields:
-          - name: title
-            label: Section title
-            type: string
-          - name: lede
-            label: Line under the title
-            type: text
-          - name: items
-            label: Plans
-            type: object
-            list: true
-            fields:
-              - name: date
-                label: When
-                type: string
-              - name: text
-                label: What
-                type: text
-
       - name: contact
         label: Contact
         type: object

@@ -88,28 +88,6 @@
     ],
     "languages": "Languages: Arabic (native), English (B1, intermediate)."
   },
-  "building": {
-    "title": "Building now",
-    "lede": "What this month looks like, and what ships next.",
-    "items": [
-      {
-        "date": "December 2026",
-        "text": "Finishing the Steps Learning .NET Backend Diploma: the last MVC lectures and the testing lecture."
-      },
-      {
-        "date": "January 2027",
-        "text": "Deploying the course MVC project properly: xUnit tests, a Dockerfile with SQL Server, a CI pipeline, and a live link."
-      },
-      {
-        "date": "Late January 2027",
-        "text": "Angular basics: the front-end half of what comes next."
-      },
-      {
-        "date": "February 2027",
-        "text": "Starting a REST API with a mentor: JWT authentication, a layered structure and Swagger. It becomes the second project on this page."
-      }
-    ]
-  },
   "contact": {
     "title": "Contact",
     "sentence": "Open to junior .NET roles and internships. I am based in Qena, Egypt (EET) and reply within a day.",
