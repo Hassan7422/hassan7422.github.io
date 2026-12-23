@@ -1,11 +1,7 @@
 {
-  "_readme": "All page copy lives here. Edit the text, run `node build.mjs`, and the site picks it up. A link with an empty href is left out of the page automatically. Keys starting with _ are notes for you and are ignored.",
-  "url": "https://hassan7422.github.io",
-  "name": "Abdelrahman Hassan",
+  "name": "Abdelrahman Hassan.",
   "name_arabic": "عبدالرحمن",
   "role": "Junior .NET Developer",
-  "title": "Abdelrahman Hassan | Junior .NET Developer",
-  "description": "Junior .NET Developer in Qena, Egypt. C#, ASP.NET Core MVC, Web API, EF Core and SQL Server. Open to junior .NET roles and internships, on-site or remote.",
   "stack": [
     "C#",
     "ASP.NET Core MVC",
@@ -14,13 +10,18 @@
     "SQL Server"
   ],
   "availability": "Qena, Egypt (EET) · open to junior .NET roles and internships, on-site or remote",
+  "photo": "/img/abdelrahman.webp",
+  "photo_alt": "Portrait of Abdelrahman Hassan",
+  "title": "Abdelrahman Hassan | Junior .NET Developer",
+  "description": "Junior .NET Developer in Qena, Egypt. C#, ASP.NET Core MVC, Web API, EF Core and SQL Server. Open to junior .NET roles and internships, on-site or remote.",
+  "url": "https://hassan7422.github.io",
+  "projects_intro": "One is finished and public. Three are in progress and not built yet.",
   "hero": {
     "eyebrow": "~/portfolio · git:(main)",
-    "_buttons_note": "Two buttons only. The first goes to the project link in data/projects.json; the second to the CV. A button whose link is empty is hidden.",
     "primary_button_label": "See the project",
-    "secondary_button_label": "Download CV"
+    "secondary_button_label": "Download CV",
+    "_buttons_note": "Two buttons only. The first goes to the project link in data/projects.json; the second to the CV. A button whose link is empty is hidden."
   },
-  "projects_intro": "One is finished and public. Three are in progress and not built yet.",
   "practices": {
     "title": "How I work",
     "lede": "Three habits, and each one is checkable in the repository above.",
@@ -68,21 +69,21 @@
     "lede": "No job history yet. This is what I have done instead, with dates.",
     "items": [
       {
-        "org": "Steps Learning",
-        "title": ".NET Backend Diploma",
         "dates": "May 2026 – Dec 2026",
+        "title": ".NET Backend Diploma",
+        "org": "Steps Learning",
         "detail": "170 hours: advanced C#, OOP, SQL Server, LINQ, EF Core, ASP.NET Core MVC and RESTful Web APIs."
       },
       {
-        "org": "DEPI",
-        "title": ".NET Web Developer",
         "dates": "Apr 2024 – Oct 2024",
+        "title": ".NET Web Developer",
+        "org": "DEPI",
         "detail": "Six-month MCIT scholarship, completed with excellence: C#, SQL Server, ASP.NET Core MVC, Web API and Blazor Server. Team leader recognition on the programme, and the Business English track completed in the same round."
       },
       {
-        "org": "ITIDA Gigs",
-        "title": "Freelance training programme",
         "dates": "Sep 2025",
+        "title": "Freelance training programme",
+        "org": "ITIDA Gigs",
         "detail": "Programme run by ITIDA and EYouth on working with clients as a freelancer."
       }
     ],
@@ -96,12 +97,36 @@
       "I write C# and ASP.NET Core, work with EF Core and SQL Server, and I'm learning the front end."
     ]
   },
+  "certificates": {
+    "label": "Certificates (open full size)",
+    "items": [
+      {
+        "href": "/img/cert-depi-dotnet.webp",
+        "thumb": "/img/cert-depi-dotnet-thumb.webp",
+        "alt": "DEPI certificate: .NET Web Developer, April to October 2024"
+      },
+      {
+        "href": "/img/cert-depi-leadership.webp",
+        "thumb": "/img/cert-depi-leadership-thumb.webp",
+        "alt": "DEPI certificate: Team Leader recognition, April to October 2024"
+      },
+      {
+        "href": "/img/cert-depi-english.webp",
+        "thumb": "/img/cert-depi-english-thumb.webp",
+        "alt": "DEPI certificate: Business English Track, round 1, April to October 2024"
+      },
+      {
+        "href": "/img/cert-itida.webp",
+        "thumb": "/img/cert-itida-thumb.webp",
+        "alt": "ITIDA Gigs certificate: three month freelance training programme"
+      }
+    ]
+  },
   "contact": {
     "title": "Contact",
     "sentence": "Open to junior .NET roles and internships. I am based in Qena, Egypt (EET) and reply within a day.",
     "cv_note": "PDF, one page."
   },
-  "_links_note": "Email, GitHub and LinkedIn only. No phone number anywhere on the site.",
   "links": {
     "email": {
       "label": "Email",
@@ -127,31 +152,6 @@
   "footer": {
     "last_updated": "December 2026"
   },
-  "photo": "/img/abdelrahman.webp",
-  "photo_alt": "Portrait of Abdelrahman Hassan",
-  "certificates": {
-    "label": "Certificates (open full size)",
-    "items": [
-      {
-        "href": "/img/cert-depi-dotnet.webp",
-        "thumb": "/img/cert-depi-dotnet-thumb.webp",
-        "alt": "DEPI certificate: .NET Web Developer, April to October 2024"
-      },
-      {
-        "href": "/img/cert-depi-leadership.webp",
-        "thumb": "/img/cert-depi-leadership-thumb.webp",
-        "alt": "DEPI certificate: Team Leader recognition, April to October 2024"
-      },
-      {
-        "href": "/img/cert-depi-english.webp",
-        "thumb": "/img/cert-depi-english-thumb.webp",
-        "alt": "DEPI certificate: Business English Track, round 1, April to October 2024"
-      },
-      {
-        "href": "/img/cert-itida.webp",
-        "thumb": "/img/cert-itida-thumb.webp",
-        "alt": "ITIDA Gigs certificate: three month freelance training programme"
-      }
-    ]
-  }
+  "_readme": "All page copy lives here. Edit the text, run `node build.mjs`, and the site picks it up. A link with an empty href is left out of the page automatically. Keys starting with _ are notes for you and are ignored.",
+  "_links_note": "Email, GitHub and LinkedIn only. No phone number anywhere on the site."
 }
