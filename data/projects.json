@@ -8,7 +8,7 @@
       "status": "done",
       "status_label": "Team project · DEPI, October 2024",
       "summary": "A librarian adds a book, a member borrows it, and both can see what is out and what is due back.",
-      "screenshot": "img/lms-books.webp",
+      "screenshot": "/img/lms-books.webp",
       "screenshot_alt": "The Library Management System books list, signed in as a reader: a table of books with cover, name, author, genre, language and a View action.",
       "my_part": "The model layer: books, authors, publishers and users, with the relationships, navigation properties and validation attributes the rest of the app builds on.",
       "tags": [
@@ -74,21 +74,21 @@
         ],
         "figures": [
           {
-            "src": "img/lms-detail.webp",
+            "src": "/img/lms-detail.webp",
             "alt": "A book page in the Library Management System: cover, title, author, price, genre, publisher, available copies and a Borrow This Book button.",
             "caption": "A book page, as a reader sees it.",
             "w": 1380,
             "h": 640
           },
           {
-            "src": "img/lms-domain-models.webp",
+            "src": "/img/lms-domain-models.webp",
             "alt": "Code diagram of the domain models: Book, Author, Publisher, AppUser and BookUser, with keys, foreign keys and navigation properties.",
             "caption": "The model layer: entities, keys and navigation properties.",
             "w": 1400,
             "h": 1470
           },
           {
-            "src": "img/lms-viewmodels.webp",
+            "src": "/img/lms-viewmodels.webp",
             "alt": "Code diagram of the view models: BookIndexViewModel, CreateBookViewModel, BookUserViewModel, UserDashboardViewModel and EditBookViewModel.",
             "caption": "The view models the pages bind to.",
             "w": 1400,

@@ -1,0 +1,511 @@
+# إعدادات لوحة تحكم البورتفوليو
+# تسجيل الدخول باسم مستخدم وكلمة سر من خدمة الإدارة (Cloudflare Worker).
+# كل حقل هنا هو مفتاح في data/site.json أو data/projects.json.
+# لما تحفظ، الملف بيتغير في الريبو، والـ GitHub Action بيبني الصفحة من جديد لوحده.
+
+backend:
+  name: github
+  repo: Hassan7422/hassan7422.github.io
+  branch: main
+  auth_type: additions
+  base_url: https://sunnydoor-admin.abdelrahmanhassan7744.workers.dev/t/portfolio
+
+site_url: https://hassan7422.github.io
+display_url: https://hassan7422.github.io
+locale: ar
+
+# الصور اللي ترفعها بتتحفظ هنا، والبناء بينقلها لجذر الموقع.
+media_folder: public/img
+public_folder: /img
+
+collections:
+  - name: site
+    label: نصوص الموقع
+    label_singular: نص
+    description: كل الكلام اللي على الصفحة الرئيسية. عدّل واضغط نشر، والموقع بيتحدث لوحده بعد دقيقة أو دقيقتين.
+    files:
+      - name: site
+        label: كل نصوص الصفحة
+        file: data/site.json
+        format: json
+        fields:
+          - name: name
+            label: الاسم
+            widget: string
+            hint: بيظهر كبير في أول الصفحة.
+
+          - name: name_arabic
+            label: الاسم بالعربي
+            widget: string
+            hint: بيظهر في آخر الصفحة.
+
+          - name: role
+            label: المسمى الوظيفي
+            widget: string
+
+          - name: stack
+            label: سطر التقنيات
+            widget: list
+            required: false
+            hint: كل عنصر بيظهر جنب التاني تحت المسمى الوظيفي.
+
+          - name: availability
+            label: سطر التوفر
+            widget: string
+            hint: مكانك وإيه اللي بتدور عليه.
+
+          - name: photo
+            label: صورتك
+            widget: image
+            required: false
+
+          - name: photo_alt
+            label: وصف الصورة
+            widget: string
+            required: false
+            hint: بيتقري لقارئ الشاشة. وصف الصورة في كلمتين.
+
+          - name: title
+            label: عنوان الصفحة
+            widget: string
+            hint: بيظهر في تاب المتصفح وفي نتايج جوجل.
+
+          - name: description
+            label: وصف لمحركات البحث
+            widget: text
+            required: false
+
+          - name: url
+            label: عنوان الموقع
+            widget: string
+
+          - name: projects_intro
+            label: السطر اللي تحت كلمة Projects
+            widget: text
+            required: false
+
+          - name: hero
+            label: أول الصفحة والأزرار
+            widget: object
+            fields:
+              - name: eyebrow
+                label: السطر الصغير فوق الاسم
+                widget: string
+                required: false
+              - name: primary_button_label
+                label: نص الزر الأول
+                widget: string
+              - name: secondary_button_label
+                label: نص الزر التاني
+                widget: string
+              - name: _buttons_note
+                label: ملاحظة
+                widget: hidden
+
+          - name: practices
+            label: How I work
+            widget: object
+            fields:
+              - name: title
+                label: عنوان القسم
+                widget: string
+              - name: lede
+                label: السطر تحت العنوان
+                widget: text
+                required: false
+              - name: items
+                label: العادات
+                widget: list
+                required: false
+                fields:
+                  - name: title
+                    label: العادة
+                    widget: string
+                  - name: detail
+                    label: معناها
+                    widget: text
+
+          - name: skills
+            label: Skills
+            widget: object
+            fields:
+              - name: title
+                label: عنوان القسم
+                widget: string
+              - name: lede
+                label: السطر تحت العنوان
+                widget: text
+                required: false
+              - name: strong_label
+                label: عنوان العمود الأول
+                widget: string
+              - name: strong_note
+                label: ملاحظة العمود الأول
+                widget: string
+                required: false
+              - name: strong
+                label: مهارات العمود الأول
+                widget: list
+                required: false
+              - name: familiar_label
+                label: عنوان العمود التاني
+                widget: string
+              - name: familiar_note
+                label: ملاحظة العمود التاني
+                widget: string
+                required: false
+              - name: familiar
+                label: مهارات العمود التاني
+                widget: list
+                required: false
+
+          - name: training
+            label: Training
+            widget: object
+            fields:
+              - name: title
+                label: عنوان القسم
+                widget: string
+              - name: lede
+                label: السطر تحت العنوان
+                widget: text
+                required: false
+              - name: items
+                label: الكورسات
+                widget: list
+                required: false
+                fields:
+                  - name: dates
+                    label: المدة
+                    widget: string
+                  - name: title
+                    label: اسم الكورس
+                    widget: string
+                  - name: org
+                    label: الجهة
+                    widget: string
+                  - name: detail
+                    label: إيه اللي اتغطى فيه
+                    widget: text
+              - name: languages
+                label: سطر اللغات
+                widget: text
+                required: false
+
+          - name: certificates
+            label: الشهادات
+            widget: object
+            fields:
+              - name: label
+                label: العنوان
+                widget: string
+              - name: items
+                label: صور الشهادات
+                widget: list
+                required: false
+                fields:
+                  - name: href
+                    label: الصورة الكبيرة
+                    widget: image
+                    required: false
+                  - name: thumb
+                    label: الصورة الصغيرة
+                    widget: image
+                    required: false
+                  - name: alt
+                    label: وصف الصورة
+                    widget: string
+                    required: false
+
+          - name: building
+            label: Building now
+            widget: object
+            fields:
+              - name: title
+                label: عنوان القسم
+                widget: string
+              - name: lede
+                label: السطر تحت العنوان
+                widget: text
+                required: false
+              - name: items
+                label: الخطط
+                widget: list
+                required: false
+                fields:
+                  - name: date
+                    label: إمتى
+                    widget: string
+                  - name: text
+                    label: إيه
+                    widget: text
+
+          - name: contact
+            label: Contact
+            widget: object
+            fields:
+              - name: title
+                label: عنوان القسم
+                widget: string
+              - name: sentence
+                label: الجملة فوق بيانات التواصل
+                widget: text
+              - name: cv_note
+                label: الملاحظة جنب لينك الـCV
+                widget: string
+                required: false
+
+          - name: links
+            label: اللينكات
+            widget: object
+            fields:
+              - name: email
+                label: الإيميل
+                widget: object
+                fields:
+                  - name: label
+                    label: اللافتة
+                    widget: string
+                    required: false
+                  - name: display
+                    label: النص الظاهر على الصفحة
+                    widget: string
+                    required: false
+                  - name: href
+                    label: اللينك
+                    widget: string
+                    required: false
+              - name: github
+                label: GitHub
+                widget: object
+                fields:
+                  - name: label
+                    label: اللافتة
+                    widget: string
+                    required: false
+                  - name: display
+                    label: النص الظاهر على الصفحة
+                    widget: string
+                    required: false
+                  - name: href
+                    label: اللينك
+                    widget: string
+                    required: false
+              - name: linkedin
+                label: LinkedIn
+                widget: object
+                fields:
+                  - name: label
+                    label: اللافتة
+                    widget: string
+                    required: false
+                  - name: display
+                    label: النص الظاهر على الصفحة
+                    widget: string
+                    required: false
+                  - name: href
+                    label: اللينك
+                    widget: string
+                    required: false
+              - name: cv
+                label: الـCV
+                widget: object
+                fields:
+                  - name: label
+                    label: اللافتة
+                    widget: string
+                    required: false
+                  - name: display
+                    label: النص الظاهر على الصفحة
+                    widget: string
+                    required: false
+                  - name: href
+                    label: اللينك
+                    widget: string
+                    required: false
+
+          - name: footer
+            label: آخر الصفحة
+            widget: object
+            fields:
+              - name: last_updated
+                label: آخر تحديث
+                widget: string
+                required: false
+
+          - name: _readme
+            label: ملاحظة داخلية
+            widget: hidden
+
+          - name: _links_note
+            label: ملاحظة داخلية
+            widget: hidden
+
+  - name: projects
+    label: البروجكتات
+    label_singular: بروجكت
+    description: كروت البروجكتات تحت قسم Projects. كل بروجكت له كارت وشرح يفتح.
+    files:
+      - name: projects
+        label: كل البروجكتات
+        file: data/projects.json
+        format: json
+        fields:
+          - name: projects
+            label: كروت البروجكتات
+            widget: list
+            required: false
+            summary: '{{fields.name}}'
+            fields:
+              - name: name
+                label: الاسم
+                widget: string
+              - name: summary
+                label: سطر واحد عنه
+                widget: text
+                required: false
+              - name: status
+                label: الحالة
+                widget: select
+                required: false
+                options:
+                  - label: خلص
+                    value: done
+                  - label: تحت التنفيذ
+                    value: in-progress
+              - name: status_label
+                label: السطر التاني تحت الاسم
+                widget: string
+                required: false
+              - name: my_part
+                label: الجزء اللي كتبته
+                widget: text
+                required: false
+              - name: tags
+                label: تاجات
+                widget: list
+                required: false
+              - name: link
+                label: لينك الكود
+                widget: object
+                required: false
+                fields:
+                  - name: label
+                    label: نص اللينك
+                    widget: string
+                    required: false
+                  - name: href
+                    label: العنوان
+                    widget: string
+                    required: false
+              - name: note
+                label: ملاحظة لما مفيش لينك
+                widget: text
+                required: false
+              - name: screenshot
+                label: صورة البروجكت
+                widget: image
+                required: false
+              - name: screenshot_alt
+                label: وصف الصورة
+                widget: string
+                required: false
+              - name: slug
+                label: المعرف القصير
+                widget: string
+                hint: لا تغيّره. هو اللي بيبني رابط القسم في الصفحة.
+              - name: branch
+                label: لافتة الفرع
+                widget: string
+                required: false
+              - name: expander
+                label: الشرح اللي بيفتح
+                widget: object
+                required: false
+                fields:
+                  - name: label
+                    label: نص اللي بيفتح الشرح
+                    widget: string
+                    required: false
+                  - name: does_title
+                    label: عنوان أول جزء
+                    widget: string
+                    required: false
+                  - name: does
+                    label: بيعمل إيه
+                    widget: list
+                    required: false
+                  - name: flow_title
+                    label: عنوان تاني جزء
+                    widget: string
+                    required: false
+                  - name: flow
+                    label: إزاي الطلب بيمشي
+                    widget: list
+                    required: false
+                  - name: decisions_title
+                    label: عنوان تالت جزء
+                    widget: string
+                    required: false
+                  - name: decisions
+                    label: القرارات
+                    widget: list
+                    required: false
+                    fields:
+                      - name: choice
+                        label: الاختيار
+                        widget: text
+                      - name: alternative
+                        label: بدل
+                        widget: text
+                        required: false
+                      - name: reason
+                        label: عشان
+                        widget: text
+                        required: false
+                  - name: diagram_title
+                    label: عنوان الرسم
+                    widget: string
+                    required: false
+                  - name: diagram
+                    label: مربعات الرسم
+                    widget: list
+                    required: false
+                  - name: diagram_notes
+                    label: ملاحظات الرسم
+                    widget: list
+                    required: false
+                  - name: figures
+                    label: صور جوه الشرح
+                    widget: list
+                    required: false
+                    fields:
+                      - name: src
+                        label: الصورة
+                        widget: image
+                        required: false
+                      - name: alt
+                        label: وصف الصورة
+                        widget: string
+                        required: false
+                      - name: caption
+                        label: التعليق
+                        widget: string
+                        required: false
+                      - name: w
+                        label: العرض بالبكسل
+                        widget: number
+                        value_type: int
+                        required: false
+                      - name: h
+                        label: الطول بالبكسل
+                        widget: number
+                        value_type: int
+                        required: false
+              - name: _note
+                label: ملاحظة داخلية
+                widget: hidden
+
+          - name: _readme
+            label: ملاحظة داخلية
+            widget: hidden

@@ -141,29 +141,29 @@
   "footer": {
     "last_updated": "December 2026"
   },
-  "photo": "img/abdelrahman.webp",
+  "photo": "/img/abdelrahman.webp",
   "photo_alt": "Portrait of Abdelrahman Hassan",
   "certificates": {
     "label": "Certificates (open full size)",
     "items": [
       {
-        "href": "img/cert-depi-dotnet.webp",
-        "thumb": "img/cert-depi-dotnet-thumb.webp",
+        "href": "/img/cert-depi-dotnet.webp",
+        "thumb": "/img/cert-depi-dotnet-thumb.webp",
         "alt": "DEPI certificate: .NET Web Developer, April to October 2024"
       },
       {
-        "href": "img/cert-depi-leadership.webp",
-        "thumb": "img/cert-depi-leadership-thumb.webp",
+        "href": "/img/cert-depi-leadership.webp",
+        "thumb": "/img/cert-depi-leadership-thumb.webp",
         "alt": "DEPI certificate: Team Leader recognition, April to October 2024"
       },
       {
-        "href": "img/cert-depi-english.webp",
-        "thumb": "img/cert-depi-english-thumb.webp",
+        "href": "/img/cert-depi-english.webp",
+        "thumb": "/img/cert-depi-english-thumb.webp",
         "alt": "DEPI certificate: Business English Track, round 1, April to October 2024"
       },
       {
-        "href": "img/cert-itida.webp",
-        "thumb": "img/cert-itida-thumb.webp",
+        "href": "/img/cert-itida.webp",
+        "thumb": "/img/cert-itida-thumb.webp",
         "alt": "ITIDA Gigs certificate: three month freelance training programme"
       }
     ]
