@@ -8,7 +8,7 @@ backend:
   repo: Hassan7422/hassan7422.github.io
   branch: main
   auth_type: additions
-  base_url: https://sunnydoor-admin.abdelrahmanhassan7744.workers.dev/t/portfolio
+  base_url: https://portfolio-admin.abdelrahmanhassan7744.workers.dev
 
 site_url: https://hassan7422.github.io
 display_url: https://hassan7422.github.io
