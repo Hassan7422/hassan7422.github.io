@@ -39,10 +39,12 @@ await send('Emulation.setDeviceMetricsOverride', { width, height: Math.ceil(rect
 await sleep(300);
 await send('Runtime.evaluate', { awaitPromise: true, returnByValue: true, expression: `(async()=>{const imgs=[...document.images];imgs.forEach(i=>{i.loading='eager';});await Promise.all(imgs.map(i=>i.complete?Promise.resolve():new Promise(r=>{i.onload=i.onerror=r;setTimeout(r,4000);})));await new Promise(r=>setTimeout(r,500));return imgs.filter(i=>!i.complete).length;})()` });
 await sleep(500);
+const r2 = await send('Runtime.evaluate', { expression: `(()=>{const el=document.querySelector(${JSON.stringify(sel)});if(!el)return null;const b=el.getBoundingClientRect();return {x:b.x+window.scrollX,y:b.y+window.scrollY,w:b.width,h:b.height};})()`, returnByValue: true });
+const rect2 = r2.result?.result?.value || rect;
 const shot = await send('Page.captureScreenshot', {
   format: 'png',
   captureBeyondViewport: true,
-  clip: { x: Math.floor(rect.x) - 8, y: Math.floor(rect.y) - 8, width: Math.ceil(rect.w) + 16, height: Math.ceil(rect.h) + 16, scale: 1 },
+  clip: { x: Math.floor(rect2.x) - 8, y: Math.floor(rect2.y) - 8, width: Math.ceil(rect2.w) + 16, height: Math.ceil(rect2.h) + 16, scale: 1 },
 });
 await writeFile(out, Buffer.from(shot.result.data, 'base64'));
 console.log('wrote', out);

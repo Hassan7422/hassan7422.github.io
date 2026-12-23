@@ -192,6 +192,18 @@ collections:
                 widget: text
                 required: false
 
+          - name: looking
+            label: اللي بتدور عليه
+            widget: object
+            fields:
+              - name: title
+                label: عنوان القسم
+                widget: string
+              - name: lines
+                label: السطور
+                widget: list
+                required: false
+                hint: كل سطر بيظهر لوحده، من غير نقط.
           - name: certificates
             label: الشهادات
             widget: object
@@ -216,29 +228,6 @@ collections:
                     label: وصف الصورة
                     widget: string
                     required: false
-
-          - name: building
-            label: Building now
-            widget: object
-            fields:
-              - name: title
-                label: عنوان القسم
-                widget: string
-              - name: lede
-                label: السطر تحت العنوان
-                widget: text
-                required: false
-              - name: items
-                label: الخطط
-                widget: list
-                required: false
-                fields:
-                  - name: date
-                    label: إمتى
-                    widget: string
-                  - name: text
-                    label: إيه
-                    widget: text
 
           - name: contact
             label: Contact

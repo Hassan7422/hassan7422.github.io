@@ -1,6 +1,6 @@
 # hassan7422.github.io
 
-Personal portfolio site for Abdelrahman Hassan, junior .NET developer. Plain HTML and CSS, a small Node build script, and no JavaScript on the page.
+Personal portfolio site for Abdelrahman Hassan, junior .NET developer. Plain HTML and CSS, a small Node build script, and one short inline script that marks the nav item of the section in view.
 
 ## What this is
 
@@ -8,7 +8,7 @@ One page that answers three questions for someone hiring a junior .NET developer
 
 ## Why it is built this way
 
-- **No framework and no client JavaScript.** The page is a single HTML file with one stylesheet. Nothing to hydrate, nothing to break on an old browser, and it loads in one round trip.
+- **No framework, and almost no JavaScript.** The page is a single HTML file with one stylesheet plus about twenty lines of inline script that mark the nav item of the section in view. Nothing to hydrate, nothing to break on an old browser, and it loads in one round trip.
 - **All copy lives in data files.** `data/site.json` holds the text, links and settings; `data/projects.json` holds the project cards. Templates contain no copy, so a wording change is a one-line edit and a rebuild, not a hunt through markup.
 - **Adding a project is adding an object.** A card renders from its data, so a third project cannot break the layout of the two that are there.
 - **Fonts are self-hosted.** Two `.woff2` files, served from this repository. The page makes no third-party requests, so there is no external font service in the request path and no cookie banner to need.

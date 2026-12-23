@@ -193,6 +193,19 @@ content:
                 label: Image description
                 type: string
 
+      - name: looking
+        label: What I am looking for
+        type: object
+        fields:
+          - name: title
+            label: Section title
+            type: string
+          - name: lines
+            label: Lines
+            type: string
+            list: true
+            description: One plain line per entry.
+
       - name: contact
         label: Contact
         type: object

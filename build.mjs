@@ -33,20 +33,13 @@ const isExternal = (href) => /^https?:/i.test(href);
 /* ------------------------------------------------------------------ *
  * Explorer rail
  * ------------------------------------------------------------------ */
-const treeProjects = projects
-  .map(
-    (p, i) =>
-      `        <a class="f" href="#projects"><span class="i ${i % 2 ? 'o' : 'g'}" aria-hidden="true"></span>${esc(p.slug)}</a>`
-  )
-  .join('\n');
-
 const tree = [
-  '        <a class="f on" href="#about"><span class="i b" aria-hidden="true"></span>about.md</a>',
-  '        <p class="grp"><span class="caret" aria-hidden="true">&#9662;</span>projects</p>',
-  treeProjects,
-  '        <a class="f" href="#skills"><span class="i g" aria-hidden="true"></span>skills.md</a>',
-  '        <a class="f" href="#training"><span class="i o" aria-hidden="true"></span>training.md</a>',
-  '        <a class="f" href="#contact"><span class="i o" aria-hidden="true"></span>contact.md</a>',
+  '        <a class="f" href="#about" data-sec="about"><span class="i b" aria-hidden="true"></span>about.md</a>',
+  '        <a class="f folder" href="#projects" data-sec="projects"><span class="caret" aria-hidden="true">&#9662;</span>projects</a>',
+  '        <a class="f" href="#skills" data-sec="skills"><span class="i g" aria-hidden="true"></span>skills.md</a>',
+  '        <a class="f" href="#training" data-sec="training"><span class="i o" aria-hidden="true"></span>training.md</a>',
+  '        <a class="f" href="#looking" data-sec="looking"><span class="i g" aria-hidden="true"></span>looking-for.md</a>',
+  '        <a class="f" href="#contact" data-sec="contact"><span class="i b" aria-hidden="true"></span>contact.md</a>',
 ].join('\n');
 
 /* ------------------------------------------------------------------ *
@@ -145,6 +138,10 @@ const credentials = (site.training.items || [])
   )
   .join('\n');
 
+const looking = (site.looking && site.looking.lines ? site.looking.lines : [])
+  .map((line) => `          <li>${esc(line)}</li>`)
+  .join('\n');
+
 /* ------------------------------------------------------------------ *
  * Buttons and contact
  * ------------------------------------------------------------------ */
@@ -231,6 +228,8 @@ const tokens = {
   TRAINING_TITLE: esc(site.training.title),
   TRAINING_LEDE: esc(site.training.lede),
   CREDENTIALS: credentials,
+  LOOKING_TITLE: esc((site.looking && site.looking.title) || 'What I am looking for'),
+  LOOKING_LINES: looking,
   CONTACT_TITLE: esc(site.contact.title),
   CONTACT_SENTENCE: esc(site.contact.sentence),
   CONTACT_ROWS: contactRows,

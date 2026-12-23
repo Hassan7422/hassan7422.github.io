@@ -32,11 +32,12 @@
       <p class="win-status"><span class="pip" aria-hidden="true"></span>available for junior .NET roles</p>
     </div>
     <nav class="tabs" aria-label="Sections">
-      <a class="tab on" href="#about"><span class="dot" aria-hidden="true"></span>about</a>
-      <a class="tab" href="#projects"><span class="dot" aria-hidden="true"></span>projects</a>
-      <a class="tab" href="#skills"><span class="dot" aria-hidden="true"></span>skills</a>
-      <a class="tab" href="#training"><span class="dot" aria-hidden="true"></span>training</a>
-      <a class="tab" href="#contact"><span class="dot" aria-hidden="true"></span>contact</a>
+      <a class="tab on" href="#about" data-sec="about"><span class="dot" aria-hidden="true"></span>about</a>
+      <a class="tab" href="#projects" data-sec="projects"><span class="dot" aria-hidden="true"></span>projects</a>
+      <a class="tab" href="#skills" data-sec="skills"><span class="dot" aria-hidden="true"></span>skills</a>
+      <a class="tab" href="#training" data-sec="training"><span class="dot" aria-hidden="true"></span>training</a>
+      <a class="tab" href="#looking" data-sec="looking"><span class="dot" aria-hidden="true"></span>looking for</a>
+      <a class="tab" href="#contact" data-sec="contact"><span class="dot" aria-hidden="true"></span>contact</a>
     </nav>
   </header>
 
@@ -45,7 +46,6 @@
     <aside class="tree" aria-label="File explorer">
       <p class="tree-h">Explorer</p>
       <nav aria-label="Site files">
-        <p class="grp"><span class="caret" aria-hidden="true">&#9662;</span>portfolio</p>
 {{TREE}}
       </nav>
     </aside>
@@ -123,6 +123,16 @@
 {{CERTIFICATES}}
       </section>
 
+      <section class="sect" id="looking" aria-labelledby="looking-h">
+        <div class="sect-h">
+          <p class="sect-tag" aria-hidden="true">// looking for</p>
+          <h2 id="looking-h">{{LOOKING_TITLE}}</h2>
+        </div>
+        <ul class="want">
+{{LOOKING_LINES}}
+        </ul>
+      </section>
+
       <section class="sect" id="contact" aria-labelledby="contact-h">
         <div class="sect-h">
           <p class="sect-tag" aria-hidden="true">// contact</p>
@@ -148,5 +158,40 @@
   </footer>
 
 </div>
+<script>
+  /* Marks the nav item of the section in view. The markup already marks the
+     first section, so the page reads correctly without this. */
+  (function () {
+    var sections = [].slice.call(document.querySelectorAll('main section[id]'));
+    var links = [].slice.call(document.querySelectorAll('[data-sec]'));
+    if (!sections.length || !links.length) return;
+    var current = '';
+    function mark(id) {
+      if (id === current) return;
+      current = id;
+      links.forEach(function (a) { a.classList.toggle('on', a.getAttribute('data-sec') === id); });
+    }
+    function update() {
+      var line = window.scrollY + window.innerHeight * 0.35;
+      var id = sections[0].id;
+      sections.forEach(function (s) {
+        if (s.getBoundingClientRect().top + window.scrollY <= line) id = s.id;
+      });
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+        id = sections[sections.length - 1].id;
+      }
+      mark(id);
+    }
+    var queued = false;
+    function onScroll() {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(function () { queued = false; update(); });
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    update();
+  })();
+</script>
 </body>
 </html>

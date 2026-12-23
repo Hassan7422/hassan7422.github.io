@@ -88,6 +88,14 @@
     ],
     "languages": "Languages: Arabic (native), English (B1, intermediate)."
   },
+  "looking": {
+    "title": "What I'm looking for",
+    "lines": [
+      "A junior .NET developer role. On-site in Egypt, or remote.",
+      "I can start now.",
+      "I write C# and ASP.NET Core, work with EF Core and SQL Server, and I'm learning the front end."
+    ]
+  },
   "contact": {
     "title": "Contact",
     "sentence": "Open to junior .NET roles and internships. I am based in Qena, Egypt (EET) and reply within a day.",
