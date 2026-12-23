@@ -1,0 +1,47 @@
+name: Rebuild the site
+
+# A save in Pages CMS changes only the data file. This rebuilds the page from
+# that data and commits the output, so the live site catches up on its own.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'data/**'
+      - 'src/**'
+      - 'public/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rebuild-site
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Build the site
+        run: node build.mjs
+
+      - name: Commit the rebuilt page
+        run: |
+          git config user.name "Abdelrahman Hassan"
+          git config user.email "abdelrahmanhassan2700@gmail.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "The build produced no change."
+            exit 0
+          fi
+          git commit -m "Rebuild the site from data [skip ci]"
+          git push

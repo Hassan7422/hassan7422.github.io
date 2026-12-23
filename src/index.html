@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<meta name="description" content="{{DESCRIPTION}}">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="{{URL}}/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{TITLE}}">
+<meta property="og:description" content="{{DESCRIPTION}}">
+<meta property="og:url" content="{{URL}}/">
+<meta property="og:image" content="{{URL}}/img/abdelrahman.webp">
+<meta property="og:locale" content="en">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0a0e14">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="window">
+
+  <header class="chrome">
+    <div class="chrome-row">
+      <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      <p class="win-name">{{NAME}}</p>
+      <p class="win-status"><span class="pip" aria-hidden="true"></span>available for junior .NET roles</p>
+    </div>
+    <nav class="tabs" aria-label="Sections">
+      <a class="tab on" href="#about"><span class="dot" aria-hidden="true"></span>about</a>
+      <a class="tab" href="#projects"><span class="dot" aria-hidden="true"></span>projects</a>
+      <a class="tab" href="#skills"><span class="dot" aria-hidden="true"></span>skills</a>
+      <a class="tab" href="#training"><span class="dot" aria-hidden="true"></span>training</a>
+      <a class="tab" href="#contact"><span class="dot" aria-hidden="true"></span>contact</a>
+    </nav>
+  </header>
+
+  <div class="shell">
+
+    <aside class="tree" aria-label="File explorer">
+      <p class="tree-h">Explorer</p>
+      <nav aria-label="Site files">
+        <p class="grp"><span class="caret" aria-hidden="true">&#9662;</span>portfolio</p>
+{{TREE}}
+      </nav>
+    </aside>
+
+    <main id="main" class="editor">
+
+      <section class="hero" id="about" aria-labelledby="hero-h">
+        <div class="hero-text">
+          <p class="eyebrow">{{EYEBROW}}</p>
+          <h1 id="hero-h">{{NAME}}</h1>
+          <p class="role">{{ROLE}}</p>
+          <p class="stack">{{STACK}}</p>
+          <p class="avail">{{AVAILABILITY}}</p>
+          <p class="hero-cta">
+{{HERO_BUTTONS}}
+          </p>
+        </div>
+        <img class="avatar" src="{{PHOTO}}" alt="{{PHOTO_ALT}}" width="360" height="360" fetchpriority="high">
+      </section>
+
+      <section class="sect" id="projects" aria-labelledby="projects-h">
+        <div class="sect-h">
+          <p class="sect-tag" aria-hidden="true">// projects</p>
+          <h2 id="projects-h">{{PROJECTS_TITLE}}</h2>
+        </div>
+        <p class="sect-lede">{{PROJECTS_INTRO}}</p>
+        <div class="cards">
+{{PROJECTS}}
+        </div>
+      </section>
+
+      <section class="sect" id="how" aria-labelledby="how-h">
+        <div class="sect-h">
+          <p class="sect-tag" aria-hidden="true">// how I work</p>
+          <h2 id="how-h">{{PRACTICES_TITLE}}</h2>
+        </div>
+        <p class="sect-lede">{{PRACTICES_LEDE}}</p>
+        <ul class="practices">
+{{PRACTICES}}
+        </ul>
+      </section>
+
+      <section class="sect" id="skills" aria-labelledby="skills-h">
+        <div class="sect-h">
+          <p class="sect-tag" aria-hidden="true">// skills</p>
+          <h2 id="skills-h">{{SKILLS_TITLE}}</h2>
+        </div>
+        <p class="sect-lede">{{SKILLS_LEDE}}</p>
+        <div class="skill-cols">
+          <div class="skill-col">
+            <h3><span class="k">Strong</span><span class="n">{{SKILLS_STRONG_NOTE}}</span></h3>
+            <ul class="chips">
+{{SKILLS_STRONG}}
+            </ul>
+          </div>
+          <div class="skill-col">
+            <h3><span class="k">Familiar</span><span class="n">{{SKILLS_FAMILIAR_NOTE}}</span></h3>
+            <ul class="chips">
+{{SKILLS_FAMILIAR}}
+            </ul>
+          </div>
+        </div>
+        <p class="footnote">{{SKILLS_LANGUAGES}}</p>
+      </section>
+
+      <section class="sect" id="training" aria-labelledby="training-h">
+        <div class="sect-h">
+          <p class="sect-tag" aria-hidden="true">// training</p>
+          <h2 id="training-h">{{TRAINING_TITLE}}</h2>
+        </div>
+        <p class="sect-lede">{{TRAINING_LEDE}}</p>
+        <ol class="cred">
+{{CREDENTIALS}}
+        </ol>
+{{CERTIFICATES}}
+      </section>
+
+      <section class="sect" id="now" aria-labelledby="now-h">
+        <div class="sect-h">
+          <p class="sect-tag" aria-hidden="true">// building now</p>
+          <h2 id="now-h">{{BUILDING_TITLE}}</h2>
+        </div>
+        <p class="sect-lede">{{BUILDING_LEDE}}</p>
+        <ol class="now-list">
+{{BUILDING}}
+        </ol>
+      </section>
+
+      <section class="sect" id="contact" aria-labelledby="contact-h">
+        <div class="sect-h">
+          <p class="sect-tag" aria-hidden="true">// contact</p>
+          <h2 id="contact-h">{{CONTACT_TITLE}}</h2>
+        </div>
+        <div class="contact">
+          <p class="contact-line">{{CONTACT_SENTENCE}}</p>
+          <dl class="contact-rows">
+{{CONTACT_ROWS}}
+          </dl>
+          <p class="contact-cta">
+{{CONTACT_BUTTONS}}
+          </p>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <footer class="status">
+    <p>Last updated: {{LAST_UPDATED}}</p>
+    <p class="right"><span class="ar" lang="ar" dir="rtl">{{NAME_AR}}</span></p>
+  </footer>
+
+</div>
+</body>
+</html>

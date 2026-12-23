@@ -1,0 +1,12 @@
+# dependencies (the build has none, but keep the folder out if one is ever added)
+node_modules/
+
+# build artefacts that are not the deployed output
+site.zip
+out/
+*.zip
+
+# local scratch
+.DS_Store
+Thumbs.db
+*.log

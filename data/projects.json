@@ -1,0 +1,214 @@
+{
+  "_readme": "One object per project card, in the order they appear. Add or remove objects freely; the cards lay out one or five without breaking. Required: slug, name, summary. Optional: branch, status (done | in-progress), status_label, meta, tags, link, my_part, note, expander. Keys starting with _ are ignored.",
+  "projects": [
+    {
+      "slug": "library-management-system",
+      "branch": "master",
+      "name": "Library Management System",
+      "status": "done",
+      "status_label": "Team project · DEPI, October 2024",
+      "summary": "A librarian adds a book, a member borrows it, and both can see what is out and what is due back.",
+      "screenshot": "img/lms-books.webp",
+      "screenshot_alt": "The Library Management System books list, signed in as a reader: a table of books with cover, name, author, genre, language and a View action.",
+      "my_part": "The model layer: books, authors, publishers and users, with the relationships, navigation properties and validation attributes the rest of the app builds on.",
+      "tags": [
+        "C#",
+        "ASP.NET Core MVC",
+        "EF Core",
+        "SQL Server",
+        "Identity"
+      ],
+      "link": {
+        "label": "Code on GitHub",
+        "href": "https://github.com/Hassan7422/LibraryManagementSystemFinal"
+      },
+      "expander": {
+        "label": "How it works",
+        "does_title": "What it does",
+        "does": [
+          "Browse the catalogue and filter it by title, author, publisher, genre, language and price range.",
+          "Open a book's page and see the author's other titles beside it.",
+          "Register, sign in, and borrow a title; the app keeps track of what you already have.",
+          "Staff with the admin role add, edit and delete books, authors and publishers.",
+          "Upload a cover image with each book record.",
+          "Members get a dashboard of the books they have borrowed."
+        ],
+        "flow_title": "How a request moves",
+        "flow": [
+          "The browser asks for /Book with the filters in the query string.",
+          "BookController.Index reads them and calls IBookRepository.GetFilteredBooksAsync.",
+          "The repository asks EF Core for the matching rows through ApplicationDbContext.",
+          "EF Core turns that into SQL, and SQL Server returns the books.",
+          "The controller fills BookIndexViewModel with the books, authors and publishers.",
+          "Razor renders the page, and [Authorize(Roles = \"admin\")] decides who is offered the edit and delete actions."
+        ],
+        "decisions_title": "Three decisions",
+        "decisions": [
+          {
+            "choice": "A repository per entity, behind an interface.",
+            "alternative": "controllers talking to the DbContext directly.",
+            "reason": "Query code stays out of the controllers, so a controller can be read without reading SQL."
+          },
+          {
+            "choice": "Filtering inside the query.",
+            "alternative": "loading every book and filtering in memory.",
+            "reason": "The database does the work, so the page does not slow down as the catalogue grows."
+          },
+          {
+            "choice": "ASP.NET Core Identity with roles.",
+            "alternative": "a hand-written login table and role checks.",
+            "reason": "Password hashing, sign-in and role checks come built in rather than being written and audited by hand."
+          }
+        ],
+        "diagram_title": "How the pieces connect",
+        "diagram": [
+          "Browser",
+          "BookController",
+          "IBookRepository",
+          "ApplicationDbContext (EF Core)",
+          "SQL Server"
+        ],
+        "diagram_notes": [
+          "Authentication sits on AppUser through ASP.NET Core Identity, and the role check sits on the action, not on the view.",
+          "Validation sits on the model and the view models, and runs before the action body does."
+        ],
+        "figures": [
+          {
+            "src": "img/lms-detail.webp",
+            "alt": "A book page in the Library Management System: cover, title, author, price, genre, publisher, available copies and a Borrow This Book button.",
+            "caption": "A book page, as a reader sees it.",
+            "w": 1380,
+            "h": 640
+          },
+          {
+            "src": "img/lms-domain-models.webp",
+            "alt": "Code diagram of the domain models: Book, Author, Publisher, AppUser and BookUser, with keys, foreign keys and navigation properties.",
+            "caption": "The model layer: entities, keys and navigation properties.",
+            "w": 1400,
+            "h": 1470
+          },
+          {
+            "src": "img/lms-viewmodels.webp",
+            "alt": "Code diagram of the view models: BookIndexViewModel, CreateBookViewModel, BookUserViewModel, UserDashboardViewModel and EditBookViewModel.",
+            "caption": "The view models the pages bind to.",
+            "w": 1400,
+            "h": 1548
+          }
+        ]
+      },
+      "_note": "Screenshot and live link: the homepage URL on the repo (library-management-system-final.vercel.app) returns 404, so there is no live app to screenshot. The card links to the repo instead."
+    },
+    {
+      "slug": "stockflow-erp",
+      "branch": "dev",
+      "name": "StockFlow ERP",
+      "status": "in-progress",
+      "summary": "A warehouse clerk will log a delivery once, and purchasing will see the stock and the order behind it without re-entering anything.",
+      "tags": [
+        "ASP.NET Core MVC",
+        "EF Core",
+        "LINQ",
+        "SQL Server",
+        "ASP.NET Core Identity",
+        "xUnit"
+      ],
+      "link": {
+        "label": "",
+        "href": ""
+      },
+      "note": "",
+      "status_label": "Inventory & Procurement Management System",
+      "expander": {
+        "label": "What it will do",
+        "does_title": "What it will cover",
+        "does": [
+          "Track stock across more than one warehouse.",
+          "Manage suppliers and raise purchase orders that go through an approval step.",
+          "Record goods received, issued and transferred between warehouses.",
+          "Validate balances as each transaction is posted, so stock cannot go negative.",
+          "Report on stock levels, movements and the audit trail behind them."
+        ],
+        "flow_title": "Where it is",
+        "flow": [
+          "Planned and scoped now.",
+          "Nothing is built yet.",
+          "Tests and a link go on this card when it runs."
+        ]
+      }
+    },
+    {
+      "slug": "peoplehub-hrms",
+      "branch": "dev",
+      "name": "PeopleHub HRMS",
+      "status": "in-progress",
+      "summary": "A manager will open one page to see a leave request and approve it, and the employee will hear back without anyone sending an email.",
+      "tags": [
+        "ASP.NET Core MVC",
+        "EF Core",
+        "LINQ",
+        "SQL Server",
+        "ASP.NET Core Identity",
+        "xUnit"
+      ],
+      "link": {
+        "label": "",
+        "href": ""
+      },
+      "note": "",
+      "status_label": "Human Resources Management System",
+      "expander": {
+        "label": "What it will do",
+        "does_title": "What it will cover",
+        "does": [
+          "Keep employee and department records in one place.",
+          "Record attendance on the server rather than trusting the browser clock.",
+          "Track leave balances and reject requests that overlap.",
+          "Route approvals to the right manager and notify the people involved.",
+          "Report on headcount, attendance and leave, with access governed by policy."
+        ],
+        "flow_title": "Where it is",
+        "flow": [
+          "Planned and scoped now.",
+          "Nothing is built yet.",
+          "Tests and a link go on this card when it runs."
+        ]
+      }
+    },
+    {
+      "slug": "rest-api",
+      "branch": "dev",
+      "name": "REST API",
+      "status": "in-progress",
+      "status_label": "Starts February 2027",
+      "summary": "A front-end developer calls one endpoint, gets JSON back, and never touches a database connection.",
+      "tags": [
+        "Web API",
+        "JWT",
+        "EF Core",
+        "Swagger"
+      ],
+      "link": {
+        "label": "",
+        "href": ""
+      },
+      "note": "The repository appears here when it ships.",
+      "expander": {
+        "label": "What it will do",
+        "does_title": "What it covers",
+        "does": [
+          "Serve JSON over HTTP with one endpoint per resource.",
+          "Sign requests with JWT bearer tokens instead of a cookie session.",
+          "Keep controllers, services and data access in separate layers.",
+          "Document every endpoint with Swagger so the client can try it without a front end."
+        ],
+        "flow_title": "Where it is",
+        "flow": [
+          "Planned and scoped now.",
+          "Built with a mentor from February 2027.",
+          "Tests and a live link go on this card when it runs."
+        ]
+      },
+      "_note": "Marked in progress on purpose. Do not change the status to done until it is finished."
+    }
+  ]
+}

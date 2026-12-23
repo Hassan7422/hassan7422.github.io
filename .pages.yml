@@ -1,0 +1,446 @@
+# Pages CMS configuration for this site (app.pagescms.org).
+#
+# Every field below is a key in data/site.json or data/projects.json. Saving in
+# the CMS commits that data file; the GitHub Action in .github/workflows/build.yml
+# then runs `node build.mjs` and commits the rebuilt page.
+#
+# settings.content.merge keeps keys this file does not describe (the _readme and
+# _note notes in the data files) when a save rewrites the file.
+
+media:
+  input: public/img
+  output: img
+
+content:
+  - name: site-text
+    label: Site text
+    type: file
+    path: data/site.json
+    fields:
+      - name: name
+        label: Name
+        type: string
+        description: Shown large at the top of the page.
+
+      - name: role
+        label: Job title
+        type: string
+        description: The line under the name. Keep it exactly as it is.
+
+      - name: stack
+        label: Stack line
+        type: string
+        list: true
+        description: The short list of technologies under the job title.
+
+      - name: availability
+        label: Availability line
+        type: string
+        description: Where you are and what you are open to.
+
+      - name: photo
+        label: Photo
+        type: image
+        description: The round photo in the top corner.
+
+      - name: name_arabic
+        label: Name in Arabic
+        type: string
+        description: Shown in the footer.
+
+      - name: photo_alt
+        label: Photo description
+        type: string
+        description: Read out by screen readers. Describe the photo in a few words.
+
+      - name: hero
+        label: Hero line and buttons
+        type: object
+        fields:
+          - name: eyebrow
+            label: Small line above the name
+            type: string
+          - name: primary_button_label
+            label: First button text
+            type: string
+          - name: secondary_button_label
+            label: Second button text
+            type: string
+
+      - name: title
+        label: Page title
+        type: string
+        description: Shown in the browser tab and in search results.
+
+      - name: description
+        label: Description for search engines
+        type: text
+
+      - name: url
+        label: Site address
+        type: string
+        description: Where the site is published.
+
+      - name: projects_intro
+        label: Projects intro line
+        type: text
+        description: The line under the Projects heading.
+
+      - name: practices
+        label: How I work
+        type: object
+        fields:
+          - name: title
+            label: Section title
+            type: string
+          - name: lede
+            label: Line under the title
+            type: text
+          - name: items
+            label: Habits
+            type: object
+            list: true
+            fields:
+              - name: title
+                label: Habit
+                type: string
+              - name: detail
+                label: What it means
+                type: text
+
+      - name: skills
+        label: Skills
+        type: object
+        fields:
+          - name: title
+            label: Section title
+            type: string
+          - name: lede
+            label: Line under the title
+            type: text
+          - name: strong_label
+            label: First column heading
+            type: string
+          - name: strong_note
+            label: First column note
+            type: string
+          - name: strong
+            label: First column skills
+            type: string
+            list: true
+          - name: familiar_label
+            label: Second column heading
+            type: string
+          - name: familiar_note
+            label: Second column note
+            type: string
+          - name: familiar
+            label: Second column skills
+            type: string
+            list: true
+
+      - name: training
+        label: Training
+        type: object
+        fields:
+          - name: title
+            label: Section title
+            type: string
+          - name: lede
+            label: Line under the title
+            type: text
+          - name: items
+            label: Training entries
+            type: object
+            list: true
+            fields:
+              - name: dates
+                label: Dates
+                type: string
+              - name: title
+                label: Course or programme
+                type: string
+              - name: org
+                label: Provider
+                type: string
+              - name: detail
+                label: What it covered
+                type: text
+          - name: languages
+            label: Languages line
+            type: text
+            description: Shown under the Skills section.
+
+      - name: certificates
+        label: Certificate images
+        type: object
+        fields:
+          - name: label
+            label: Heading
+            type: string
+          - name: items
+            label: Certificates
+            type: object
+            list: true
+            fields:
+              - name: href
+                label: Full size image
+                type: image
+              - name: thumb
+                label: Small image
+                type: image
+              - name: alt
+                label: Image description
+                type: string
+
+      - name: building
+        label: Building now
+        type: object
+        fields:
+          - name: title
+            label: Section title
+            type: string
+          - name: lede
+            label: Line under the title
+            type: text
+          - name: items
+            label: Plans
+            type: object
+            list: true
+            fields:
+              - name: date
+                label: When
+                type: string
+              - name: text
+                label: What
+                type: text
+
+      - name: contact
+        label: Contact
+        type: object
+        fields:
+          - name: title
+            label: Section title
+            type: string
+          - name: sentence
+            label: Sentence above the contact details
+            type: text
+          - name: cv_note
+            label: Note next to the CV link
+            type: string
+
+      - name: links
+        label: Links
+        type: object
+        fields:
+          - name: email
+            label: Email
+            type: object
+            fields:
+              - name: label
+                label: Label
+                type: string
+              - name: display
+                label: Text shown on the page
+                type: string
+              - name: href
+                label: Link
+                type: string
+          - name: github
+            label: GitHub
+            type: object
+            fields:
+              - name: label
+                label: Label
+                type: string
+              - name: display
+                label: Text shown on the page
+                type: string
+              - name: href
+                label: Link
+                type: string
+          - name: linkedin
+            label: LinkedIn
+            type: object
+            fields:
+              - name: label
+                label: Label
+                type: string
+              - name: display
+                label: Text shown on the page
+                type: string
+              - name: href
+                label: Link
+                type: string
+          - name: cv
+            label: CV
+            type: object
+            fields:
+              - name: label
+                label: Label
+                type: string
+              - name: display
+                label: Text shown on the page
+                type: string
+              - name: href
+                label: Link
+                type: string
+
+      - name: footer
+        label: Footer
+        type: object
+        fields:
+          - name: last_updated
+            label: Last updated
+            type: string
+
+  - name: projects
+    label: Projects
+    type: file
+    path: data/projects.json
+    fields:
+      - name: projects
+        label: Project cards
+        type: object
+        list: true
+        fields:
+          - name: name
+            label: Name
+            type: string
+            required: true
+
+          - name: summary
+            label: One line about it
+            type: text
+            description: The sentence under the name. One line, plain English.
+
+          - name: status
+            label: Status
+            type: select
+            options:
+              values:
+                - value: done
+                  label: Finished
+                - value: in-progress
+                  label: In progress
+
+          - name: status_label
+            label: Second line under the name
+            type: string
+            description: For example "Team project · DEPI, October 2024", or the project's own description.
+
+          - name: my_part
+            label: My part
+            type: text
+            description: Only for a team project. Say which part you wrote.
+
+          - name: tags
+            label: Tags
+            type: string
+            list: true
+
+          - name: link
+            label: Link to the code
+            type: object
+            fields:
+              - name: label
+                label: Link text
+                type: string
+              - name: href
+                label: Address
+                type: string
+
+          - name: note
+            label: Note when there is no link
+            type: text
+
+          - name: screenshot
+            label: Screenshot
+            type: image
+
+          - name: screenshot_alt
+            label: What the screenshot shows
+            type: string
+
+          - name: slug
+            label: Short id
+            type: string
+            description: Used in the file list on the left of the page. Lowercase, words joined with dashes.
+
+          - name: branch
+            label: Branch label
+            type: string
+
+          - name: expander
+            label: How it works
+            type: object
+            fields:
+              - name: label
+                label: Opener text
+                type: string
+              - name: does_title
+                label: First heading
+                type: string
+              - name: does
+                label: What it does
+                type: text
+                list: true
+              - name: flow_title
+                label: Second heading
+                type: string
+              - name: flow
+                label: How a request moves
+                type: text
+                list: true
+              - name: decisions_title
+                label: Third heading
+                type: string
+              - name: decisions
+                label: Decisions
+                type: object
+                list: true
+                fields:
+                  - name: choice
+                    label: Choice
+                    type: text
+                  - name: alternative
+                    label: Instead of
+                    type: text
+                  - name: reason
+                    label: Because
+                    type: text
+              - name: diagram_title
+                label: Diagram heading
+                type: string
+              - name: diagram
+                label: Diagram boxes
+                type: string
+                list: true
+              - name: diagram_notes
+                label: Diagram notes
+                type: string
+                list: true
+              - name: figures
+                label: Images inside the expander
+                type: object
+                list: true
+                fields:
+                  - name: src
+                    label: Image
+                    type: image
+                  - name: alt
+                    label: Image description
+                    type: string
+                  - name: caption
+                    label: Caption
+                    type: string
+                  - name: w
+                    label: Width in pixels
+                    type: number
+                  - name: h
+                    label: Height in pixels
+                    type: number
+
+settings:
+  content:
+    merge: true
