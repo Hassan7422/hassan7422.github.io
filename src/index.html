@@ -195,6 +195,16 @@
       mark(best);
     }
     function start() {
+      /* One layout read, once, so the first state is the real one: at the top
+         of the page that is always the first section, whatever the fonts and
+         the image do afterwards. */
+      var y = window.scrollY + window.innerHeight * 0.35;
+      var first = sections[0].id;
+      sections.forEach(function (s) {
+        if (s.getBoundingClientRect().top + window.scrollY <= y) first = s.id;
+      });
+      if (window.scrollY <= 0) first = sections[0].id;
+      mark(first);
       var line = new IntersectionObserver(function (entries) {
         entries.forEach(function (e) { live[e.target.id] = e.isIntersecting; });
         pick();
@@ -208,8 +218,12 @@
         }, { threshold: 0 }).observe(footer);
       }
     }
-    if (document.readyState === 'complete') start();
-    else window.addEventListener('load', start);
+    function ready() {
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(start);
+      else start();
+    }
+    if (document.readyState === 'complete') ready();
+    else window.addEventListener('load', ready);
   })();
 </script>
 </body>
