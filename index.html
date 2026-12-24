@@ -46,7 +46,7 @@
     <aside class="tree" aria-label="File explorer">
       <p class="tree-h">Explorer</p>
       <nav aria-label="Site files">
-        <a class="f" href="#about" data-sec="about"><span class="i b" aria-hidden="true"></span>about.md</a>
+        <a class="f on" href="#about" data-sec="about"><span class="i b" aria-hidden="true"></span>about.md</a>
         <a class="f folder" href="#projects" data-sec="projects"><span class="caret" aria-hidden="true">&#9662;</span>projects</a>
         <a class="f" href="#skills" data-sec="skills"><span class="i g" aria-hidden="true"></span>skills.md</a>
         <a class="f" href="#training" data-sec="training"><span class="i o" aria-hidden="true"></span>training.md</a>
@@ -342,38 +342,32 @@
 
 </div>
 <script>
-  /* Marks the nav item of the section in view. The markup already marks the
-     first section, so the page reads correctly without this. */
+  /* Marks the tab and the explorer file for the section being read. The markup
+     already marks the first section, so the page reads correctly without this.
+     A zero-height line at 35% of the viewport decides the section, so the work
+     happens on the crossing rather than on every scroll event. */
   (function () {
     var sections = [].slice.call(document.querySelectorAll('main section[id]'));
     var links = [].slice.call(document.querySelectorAll('[data-sec]'));
-    if (!sections.length || !links.length) return;
+    var footer = document.querySelector('footer.status');
+    if (!sections.length || !links.length || !('IntersectionObserver' in window)) return;
     var current = '';
     function mark(id) {
-      if (id === current) return;
+      if (!id || id === current) return;
       current = id;
       links.forEach(function (a) { a.classList.toggle('on', a.getAttribute('data-sec') === id); });
     }
-    function update() {
-      var line = window.scrollY + window.innerHeight * 0.35;
-      var id = sections[0].id;
-      sections.forEach(function (s) {
-        if (s.getBoundingClientRect().top + window.scrollY <= line) id = s.id;
-      });
-      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
-        id = sections[sections.length - 1].id;
-      }
-      mark(id);
+    var line = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) mark(e.target.id); });
+    }, { rootMargin: '-35% 0px -65% 0px', threshold: 0 });
+    sections.forEach(function (s) { line.observe(s); });
+    /* The last section can be shorter than the band above the footer, so the
+       footer keeps it marked once the reader reaches the bottom of the page. */
+    if (footer) {
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) mark(sections[sections.length - 1].id); });
+      }, { threshold: 0 }).observe(footer);
     }
-    var queued = false;
-    function onScroll() {
-      if (queued) return;
-      queued = true;
-      requestAnimationFrame(function () { queued = false; update(); });
-    }
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-    update();
   })();
 </script>
 </body>

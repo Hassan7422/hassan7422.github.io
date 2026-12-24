@@ -34,7 +34,7 @@ const isExternal = (href) => /^https?:/i.test(href);
  * Explorer rail
  * ------------------------------------------------------------------ */
 const tree = [
-  '        <a class="f" href="#about" data-sec="about"><span class="i b" aria-hidden="true"></span>about.md</a>',
+  '        <a class="f on" href="#about" data-sec="about"><span class="i b" aria-hidden="true"></span>about.md</a>',
   '        <a class="f folder" href="#projects" data-sec="projects"><span class="caret" aria-hidden="true">&#9662;</span>projects</a>',
   '        <a class="f" href="#skills" data-sec="skills"><span class="i g" aria-hidden="true"></span>skills.md</a>',
   '        <a class="f" href="#training" data-sec="training"><span class="i o" aria-hidden="true"></span>training.md</a>',
