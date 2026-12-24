@@ -305,6 +305,7 @@ a{color:var(--accent)}
   .card h3{font-size:19px}
   .practices li{max-width:none;flex-basis:100%}
   .skill-col{max-width:none;flex-basis:100%}
+  .skill-col:nth-child(2){max-width:none}
   .contact{padding:18px 16px}
   .contact-rows{grid-template-columns:1fr;gap:4px 0}
   .contact-rows dd{margin-bottom:10px}
