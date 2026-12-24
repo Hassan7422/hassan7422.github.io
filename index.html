@@ -366,7 +366,12 @@
     /* Waiting for load keeps the first mark honest: before the hero image and
        the fonts settle, the section under the line is not yet the real one. */
     var live = {};
+    var atFoot = false;
     function pick() {
+      /* The ends of the page are decided outright, so a short first or last
+         section is never skipped by the band. */
+      if (window.scrollY <= 0) return mark(sections[0].id);
+      if (atFoot) return mark(sections[sections.length - 1].id);
       var best = '';
       sections.forEach(function (s) { if (live[s.id]) best = s.id; });
       mark(best);
@@ -391,7 +396,8 @@
          footer keeps it marked once the reader reaches the bottom of the page. */
       if (footer) {
         new IntersectionObserver(function (entries) {
-          entries.forEach(function (e) { if (e.isIntersecting) mark(sections[sections.length - 1].id); });
+          entries.forEach(function (e) { atFoot = e.isIntersecting; });
+          pick();
         }, { threshold: 0 }).observe(footer);
       }
     }
