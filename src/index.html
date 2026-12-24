@@ -179,6 +179,10 @@
     var current = '';
     function mark(id) {
       if (!id || id === current) return;
+      /* How I work and Soft skills have no file of their own, so the last file
+         above them stays marked rather than the cue going blank. */
+      var match = links.filter(function (a) { return a.getAttribute('data-sec') === id; });
+      if (!match.length) return;
       current = id;
       links.forEach(function (a) { a.classList.toggle('on', a.getAttribute('data-sec') === id); });
     }
