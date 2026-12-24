@@ -36,8 +36,10 @@ const isExternal = (href) => /^https?:/i.test(href);
 const tree = [
   '        <a class="f on" href="#about" data-sec="about"><span class="i b" aria-hidden="true"></span>about.md</a>',
   '        <a class="f folder" href="#projects" data-sec="projects"><span class="caret" aria-hidden="true">&#9662;</span>projects</a>',
+  '        <a class="f" href="#how" data-sec="how"><span class="i b" aria-hidden="true"></span>how-i-work.md</a>',
   '        <a class="f" href="#skills" data-sec="skills"><span class="i g" aria-hidden="true"></span>skills.md</a>',
   '        <a class="f" href="#training" data-sec="training"><span class="i o" aria-hidden="true"></span>training.md</a>',
+  '        <a class="f" href="#soft" data-sec="soft"><span class="i b" aria-hidden="true"></span>soft-skills.md</a>',
   '        <a class="f" href="#looking" data-sec="looking"><span class="i g" aria-hidden="true"></span>looking-for.md</a>',
   '        <a class="f" href="#contact" data-sec="contact"><span class="i b" aria-hidden="true"></span>contact.md</a>',
 ].join('\n');

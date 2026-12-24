@@ -23,7 +23,7 @@
   },
   "practices": {
     "title": "How I work",
-    "lede": "Three habits, and each one is checkable in the repository above.",
+    "lede": "Three things, and each one is checkable in the repository above.",
     "items": [
       {
         "title": "Validation lives on the model, not only in the form.",
