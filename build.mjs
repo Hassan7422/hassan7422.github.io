@@ -76,9 +76,9 @@ function renderExpander(p) {
                 <ol class="dgram">
 ${x.diagram.map((n) => `                  <li><span class="box">${esc(n)}</span></li>`).join('\n')}
                 </ol>
-                <ul class="dgram-notes">
-${(x.diagram_notes || []).map((n) => `                  <li>${esc(n)}</li>`).join('\n')}
-                </ul>
+${(x.diagram_notes && x.diagram_notes.length) ? `                <ul class="dgram-notes">
+${x.diagram_notes.map((n) => `                  <li>${esc(n)}</li>`).join('\n')}
+                </ul>` : ''}
               </figure>`
     : '';
 
