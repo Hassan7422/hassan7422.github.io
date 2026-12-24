@@ -91,7 +91,7 @@
               <summary>How it works</summary>
               <div class="exp-body">
                 <h4>What it does</h4>
-                <ul><li>Browse the catalogue and filter it by title, author, publisher, genre, language and price range.</li><li>Open a book&#39;s page and see the author&#39;s other titles beside it.</li><li>Register, sign in, and borrow a title; the app keeps track of what you already have.</li><li>Staff with the admin role add, edit and delete books, authors and publishers.</li><li>Upload a cover image with each book record.</li><li>Members get a dashboard of the books they have borrowed.</li></ul>
+                <ul><li>Browse the catalogue and filter it by title, author, publisher, genre, language and price range.</li><li>Open a book&#39;s page and see the author&#39;s other titles beside it.</li><li>Register, sign in, and borrow a title; the app keeps track of what you already have.</li><li>Staff with the admin role add, edit and delete books.</li><li>Upload a cover image with each book record.</li><li>Members get a dashboard of the books they have borrowed.</li></ul>
                 <h4>How a request moves</h4>
                 <ol><li>The browser asks for /Book with the filters in the query string.</li><li>BookController.Index reads them and calls IBookRepository.GetFilteredBooksAsync.</li><li>The repository asks EF Core for the matching rows through ApplicationDbContext.</li><li>EF Core turns that into SQL, and SQL Server returns the books.</li><li>The controller fills BookIndexViewModel with the books, authors and publishers.</li><li>Razor renders the page, and [Authorize(Roles = &quot;admin&quot;)] decides who is offered the edit and delete actions.</li></ol>
                 <h4>Three decisions</h4>
@@ -231,7 +231,7 @@
           <p class="sect-tag" aria-hidden="true">// skills</p>
           <h2 id="skills-h">Skills</h2>
         </div>
-        <p class="sect-lede">Two honest columns. The first is what the Library Management System actually used; the second is what I have studied and practised in exercises.</p>
+        <p class="sect-lede">Two honest columns. The first is what I have actually built with; the second is what I have studied and practised in exercises.</p>
         <div class="skill-cols">
           <div class="skill-col">
             <h3><span class="k">Strong</span><span class="n">Used hands-on</span></h3>

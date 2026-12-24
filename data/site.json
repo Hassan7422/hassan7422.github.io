@@ -41,7 +41,7 @@
   },
   "skills": {
     "title": "Skills",
-    "lede": "Two honest columns. The first is what the Library Management System actually used; the second is what I have studied and practised in exercises.",
+    "lede": "Two honest columns. The first is what I have actually built with; the second is what I have studied and practised in exercises.",
     "strong_label": "Strong",
     "strong_note": "Used hands-on",
     "strong": [
