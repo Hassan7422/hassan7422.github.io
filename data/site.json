@@ -9,7 +9,7 @@
     "EF Core",
     "SQL Server"
   ],
-  "availability": "Qena, Egypt (EET) · open to junior .NET roles and internships, on-site or remote",
+  "availability": "Qena, Egypt · open to junior .NET roles and internships, on-site or remote",
   "photo": "/img/abdelrahman.webp",
   "photo_alt": "Portrait of Abdelrahman Hassan",
   "title": "Abdelrahman Hassan | Junior .NET Developer",
@@ -17,7 +17,6 @@
   "url": "https://hassan7422.github.io",
   "projects_intro": "One is finished and public. Three are in progress and not built yet.",
   "hero": {
-    "eyebrow": "~/portfolio · git:(main)",
     "primary_button_label": "See the project",
     "secondary_button_label": "Download CV",
     "_buttons_note": "Two buttons only. The first goes to the project link in data/projects.json; the second to the CV. A button whose link is empty is hidden."
@@ -60,8 +59,7 @@
       "LINQ",
       "T-SQL",
       "Git and GitHub",
-      "HTML and CSS",
-      "Blazor Server"
+      "HTML and CSS"
     ]
   },
   "training": {
@@ -128,7 +126,7 @@
   },
   "contact": {
     "title": "Contact",
-    "sentence": "I'm based in Qena, Egypt (EET) and reply within a day.",
+    "sentence": "I'm based in Qena, Egypt and reply within a day.",
     "cv_note": "PDF, one page."
   },
   "links": {
@@ -157,5 +155,16 @@
     "last_updated": "December 2026"
   },
   "_readme": "All page copy lives here. Edit the text, run `node build.mjs`, and the site picks it up. A link with an empty href is left out of the page automatically. Keys starting with _ are notes for you and are ignored.",
-  "_links_note": "Email, GitHub and LinkedIn only. No phone number anywhere on the site."
+  "_links_note": "Email, GitHub and LinkedIn only. No phone number anywhere on the site.",
+  "soft_skills": {
+    "title": "Soft skills",
+    "items": [
+      "Problem-solving",
+      "Teamwork",
+      "Communication",
+      "Leadership",
+      "Time management",
+      "Adaptability"
+    ]
+  }
 }
