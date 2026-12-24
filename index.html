@@ -121,7 +121,10 @@
                   <li><span class="box">ApplicationDbContext (EF Core)</span></li>
                   <li><span class="box">SQL Server</span></li>
                 </ol>
-
+                <ul class="dgram-notes">
+                  <li>Authentication sits on AppUser through ASP.NET Core Identity, and the role check sits on the action, not on the view.</li>
+                  <li>Validation sits on the registration view model and on the book name, and runs before the action body does.</li>
+                </ul>
               </figure>
               <figure class="shot-fig">
                 <a href="/img/lms-detail.webp"><img src="/img/lms-detail.webp" alt="A book page in the Library Management System: cover, title, author, price, genre, publisher, available copies and a Borrow This Book button." width="1380" height="640" loading="lazy" decoding="async"></a>
@@ -203,7 +206,6 @@
 
       <section class="sect" id="how" aria-labelledby="how-h">
         <div class="sect-h">
-          <p class="sect-tag" aria-hidden="true">// habits</p>
           <h2 id="how-h">How I work</h2>
         </div>
         <p class="sect-lede">Three habits, and each one is checkable in the repository above.</p>
@@ -225,7 +227,6 @@
 
       <section class="sect" id="skills" aria-labelledby="skills-h">
         <div class="sect-h">
-          <p class="sect-tag" aria-hidden="true">// stack</p>
           <h2 id="skills-h">Skills</h2>
         </div>
         <p class="sect-lede">Two honest columns. The first is what I have actually built with; the second is what I have studied and practised in exercises.</p>
@@ -248,7 +249,6 @@
 
       <section class="sect" id="training" aria-labelledby="training-h">
         <div class="sect-h">
-          <p class="sect-tag" aria-hidden="true">// record</p>
           <h2 id="training-h">Training &amp; Programmes</h2>
         </div>
         <p class="sect-lede">No job history yet. This is what I have done instead, with dates.</p>
@@ -289,7 +289,6 @@
 
       <section class="sect" aria-labelledby="soft-h">
         <div class="sect-h">
-          <p class="sect-tag" aria-hidden="true">// beyond code</p>
           <h2 id="soft-h">Soft skills</h2>
         </div>
         <ul class="soft">
@@ -299,7 +298,7 @@
 
       <section class="sect" id="looking" aria-labelledby="looking-h">
         <div class="sect-h">
-          <p class="sect-tag" aria-hidden="true">// next</p>
+          <p class="sect-tag" aria-hidden="true">// looking for</p>
           <h2 id="looking-h">What I&#39;m looking for</h2>
         </div>
         <ul class="want">
@@ -311,7 +310,6 @@
 
       <section class="sect" id="contact" aria-labelledby="contact-h">
         <div class="sect-h">
-          <p class="sect-tag" aria-hidden="true">// say hello</p>
           <h2 id="contact-h">Contact</h2>
         </div>
         <div class="contact">
