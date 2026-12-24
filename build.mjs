@@ -217,7 +217,7 @@ const tokens = {
   TREE: tree,
   PHOTO: esc(site.photo),
   PHOTO_ALT: esc(site.photo_alt),
-  PROJECTS_TITLE: esc("What I'd show you first"),
+  PROJECTS_TITLE: esc("Projects"),
   PROJECTS_INTRO: esc(site.projects_intro),
   PROJECTS: cards,
   PRACTICES_TITLE: esc(site.practices.title),

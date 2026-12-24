@@ -73,8 +73,8 @@
 
       <section class="sect" id="projects" aria-labelledby="projects-h">
         <div class="sect-h">
-          <p class="sect-tag" aria-hidden="true">// projects</p>
-          <h2 id="projects-h">What I&#39;d show you first</h2>
+          <p class="sect-tag" aria-hidden="true">// what I'd show you first</p>
+          <h2 id="projects-h">Projects</h2>
         </div>
         <p class="sect-lede">One is finished and public. Three are in progress and not built yet.</p>
         <div class="cards">
@@ -361,9 +361,16 @@
       current = id;
       links.forEach(function (a) { a.classList.toggle('on', a.getAttribute('data-sec') === id); });
     }
+    var live = {};
+    function pick() {
+      var best = '';
+      sections.forEach(function (s) { if (live[s.id]) best = s.id; });
+      mark(best);
+    }
     var line = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) { if (e.isIntersecting) mark(e.target.id); });
-    }, { rootMargin: '-35% 0px -65% 0px', threshold: 0 });
+      entries.forEach(function (e) { live[e.target.id] = e.isIntersecting; });
+      pick();
+    }, { rootMargin: '-35% 0px -64% 0px', threshold: 0 });
     sections.forEach(function (s) { line.observe(s); });
     /* The last section can be shorter than the band above the footer, so the
        footer keeps it marked once the reader reaches the bottom of the page. */
