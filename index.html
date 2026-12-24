@@ -361,24 +361,30 @@
       current = id;
       links.forEach(function (a) { a.classList.toggle('on', a.getAttribute('data-sec') === id); });
     }
+    /* Waiting for load keeps the first mark honest: before the hero image and
+       the fonts settle, the section under the line is not yet the real one. */
     var live = {};
     function pick() {
       var best = '';
       sections.forEach(function (s) { if (live[s.id]) best = s.id; });
       mark(best);
     }
-    var line = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) { live[e.target.id] = e.isIntersecting; });
-      pick();
-    }, { rootMargin: '-35% 0px -64% 0px', threshold: 0 });
-    sections.forEach(function (s) { line.observe(s); });
-    /* The last section can be shorter than the band above the footer, so the
-       footer keeps it marked once the reader reaches the bottom of the page. */
-    if (footer) {
-      new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) { if (e.isIntersecting) mark(sections[sections.length - 1].id); });
-      }, { threshold: 0 }).observe(footer);
+    function start() {
+      var line = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { live[e.target.id] = e.isIntersecting; });
+        pick();
+      }, { rootMargin: '-35% 0px -64% 0px', threshold: 0 });
+      sections.forEach(function (s) { line.observe(s); });
+      /* The last section can be shorter than the band above the footer, so the
+         footer keeps it marked once the reader reaches the bottom of the page. */
+      if (footer) {
+        new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) { if (e.isIntersecting) mark(sections[sections.length - 1].id); });
+        }, { threshold: 0 }).observe(footer);
+      }
     }
+    if (document.readyState === 'complete') start();
+    else window.addEventListener('load', start);
   })();
 </script>
 </body>
