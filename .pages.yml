@@ -161,37 +161,33 @@ content:
                 label: Course or programme
                 type: string
               - name: org
-                label: Provider
+                label: Issuer
                 type: string
-              - name: detail
-                label: What it covered
+              - name: did
+                label: What you did
                 type: text
+                description: One line. A line starting with [ shows on the page as a placeholder to fill in.
+              - name: certs
+                label: Certificates for this entry
+                type: object
+                list: true
+                fields:
+                  - name: href
+                    label: Full size image
+                    type: image
+                  - name: thumb
+                    label: Small image
+                    type: image
+                  - name: alt
+                    label: Image description
+                    type: string
+                  - name: label
+                    label: Short label under the image
+                    type: string
           - name: languages
             label: Languages line
             type: text
             description: Shown under the Skills section.
-
-      - name: certificates
-        label: Certificate images
-        type: object
-        fields:
-          - name: label
-            label: Heading
-            type: string
-          - name: items
-            label: Certificates
-            type: object
-            list: true
-            fields:
-              - name: href
-                label: Full size image
-                type: image
-              - name: thumb
-                label: Small image
-                type: image
-              - name: alt
-                label: Image description
-                type: string
 
       - name: looking
         label: What I am looking for

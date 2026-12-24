@@ -65,26 +65,55 @@
     ]
   },
   "training": {
-    "title": "Training and credentials",
+    "title": "Training & Programmes",
     "lede": "No job history yet. This is what I have done instead, with dates.",
     "items": [
       {
         "dates": "May 2026 – Dec 2026",
         "title": ".NET Backend Diploma",
         "org": "Steps Learning",
-        "detail": "170 hours: advanced C#, OOP, SQL Server, LINQ, EF Core, ASP.NET Core MVC and RESTful Web APIs."
+        "did": "Completed 170 hours: advanced C#, OOP, SQL Server, LINQ, EF Core, ASP.NET Core MVC and RESTful Web APIs.",
+        "certs": []
       },
       {
         "dates": "Apr 2024 – Oct 2024",
-        "title": ".NET Web Developer",
-        "org": "DEPI",
-        "detail": "Six-month MCIT scholarship, completed with excellence: C#, SQL Server, ASP.NET Core MVC, Web API and Blazor Server. Team leader recognition on the programme, and the Business English track completed in the same round."
+        "title": ".NET Web Developer, Digital Egypt Pioneers Program (DEPI)",
+        "org": "Ministry of Communications and Information Technology",
+        "did": "Wrote the data layer: the book, author, publisher and user models, with their relationships and validation.",
+        "certs": [
+          {
+            "href": "/img/cert-depi-dotnet.webp",
+            "thumb": "/img/cert-depi-dotnet-thumb.webp",
+            "alt": "DEPI certificate: .NET Web Developer, April to October 2024",
+            "label": "Excellence"
+          },
+          {
+            "href": "/img/cert-depi-leadership.webp",
+            "thumb": "/img/cert-depi-leadership-thumb.webp",
+            "alt": "DEPI certificate: Team Leader recognition, April to October 2024",
+            "label": "Leadership recognition"
+          },
+          {
+            "href": "/img/cert-depi-english.webp",
+            "thumb": "/img/cert-depi-english-thumb.webp",
+            "alt": "DEPI certificate: Business English Track, round 1, April to October 2024",
+            "label": "Business English"
+          }
+        ]
       },
       {
         "dates": "Sep 2025",
-        "title": "Freelance training programme",
-        "org": "ITIDA Gigs",
-        "detail": "Programme run by ITIDA and EYouth on working with clients as a freelancer."
+        "title": "ITIDA Gigs freelance training programme",
+        "org": "ITIDA and EYouth",
+        "did": "Took on freelance gigs and met the programme's requirements before its end date.",
+        "certs": [
+          {
+            "href": "/img/cert-itida.webp",
+            "thumb": "/img/cert-itida-thumb.webp",
+            "alt": "ITIDA Gigs certificate: three month freelance training programme",
+            "label": "3-month programme"
+          }
+        ]
       }
     ],
     "languages": "Languages: Arabic (native), English (B1, intermediate)."
@@ -95,31 +124,6 @@
       "A junior .NET developer role. On-site in Egypt, or remote.",
       "I can start now.",
       "I write C# and ASP.NET Core, work with EF Core and SQL Server, and I'm learning the front end."
-    ]
-  },
-  "certificates": {
-    "label": "Certificates (open full size)",
-    "items": [
-      {
-        "href": "/img/cert-depi-dotnet.webp",
-        "thumb": "/img/cert-depi-dotnet-thumb.webp",
-        "alt": "DEPI certificate: .NET Web Developer, April to October 2024"
-      },
-      {
-        "href": "/img/cert-depi-leadership.webp",
-        "thumb": "/img/cert-depi-leadership-thumb.webp",
-        "alt": "DEPI certificate: Team Leader recognition, April to October 2024"
-      },
-      {
-        "href": "/img/cert-depi-english.webp",
-        "thumb": "/img/cert-depi-english-thumb.webp",
-        "alt": "DEPI certificate: Business English Track, round 1, April to October 2024"
-      },
-      {
-        "href": "/img/cert-itida.webp",
-        "thumb": "/img/cert-itida-thumb.webp",
-        "alt": "ITIDA Gigs certificate: three month freelance training programme"
-      }
     ]
   },
   "contact": {

@@ -128,12 +128,32 @@ const practices = (site.practices.items || [])
 
 const chips = (list) => (list || []).map((s) => `<li>${esc(s)}</li>`).join('');
 
+/* A line that starts with "[" is a placeholder the owner still has to fill
+   in, so it is marked on the page instead of being read as finished copy. */
+function didLine(did) {
+  const text = (did || '').trim();
+  if (!text) return '';
+  const blank = text.startsWith('[');
+  return `\n            <p class="did${blank ? ' blank' : ''}">${esc(text)}</p>`;
+}
+
+function certRow(certs) {
+  if (!certs || !certs.length) return '';
+  const items = certs
+    .map(
+      (c) => `              <li>
+                <a href="${esc(c.href)}"><img src="${esc(c.thumb)}" alt="${esc(c.alt)}" width="420" height="300" loading="lazy" decoding="async"><span class="cert-k">${esc(c.label || 'Certificate')}</span></a>
+              </li>`
+    )
+    .join('\n');
+  return `\n            <ul class="certs">\n${items}\n            </ul>`;
+}
+
 const credentials = (site.training.items || [])
   .map(
     (c) => `          <li>
             <span class="dates">${esc(c.dates)}</span>
-            <span class="title">${esc(c.title)}</span> <span class="org">${esc(c.org)}</span>
-            <p class="detail">${esc(c.detail)}</p>
+            <span class="title">${esc(c.title)}</span> <span class="org">${esc(c.org)}</span>${didLine(c.did)}${certRow(c.certs)}
           </li>`
   )
   .join('\n');
@@ -181,19 +201,6 @@ const contactButtons = [
   .filter(Boolean)
   .join('\n          ');
 
-const certificatesBlock = site.certificates && site.certificates.items.length
-  ? `        <div class="cert-block">
-          <h3>${esc(site.certificates.label)}</h3>
-          <ul class="cert-strip">
-${site.certificates.items
-  .map(
-    (c) => `            <li><a href="${esc(c.href)}"><img src="${esc(c.thumb)}" alt="${esc(c.alt)}" width="420" height="300" loading="lazy" decoding="async"></a></li>`
-  )
-  .join('\n')}
-          </ul>
-        </div>`
-  : '';
-
 /* ------------------------------------------------------------------ *
  * Assemble
  * ------------------------------------------------------------------ */
@@ -211,7 +218,6 @@ const tokens = {
   TREE: tree,
   PHOTO: esc(site.photo),
   PHOTO_ALT: esc(site.photo_alt),
-  CERTIFICATES: certificatesBlock,
   PROJECTS_TITLE: esc("What I'd show you first"),
   PROJECTS_INTRO: esc(site.projects_intro),
   PROJECTS: cards,
