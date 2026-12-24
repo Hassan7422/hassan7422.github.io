@@ -213,7 +213,7 @@ a{color:var(--accent)}
 .skill-col .k{letter-spacing:.06em}
 .skill-col .n{font-family:var(--sans);font-size:11.5px;color:var(--dim);font-weight:400}
 .chips{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
-.chips li{font-family:var(--mono);font-size:11.5px;color:#c6d5e4;background:#16212e;border:1px solid var(--line2);border-radius:6px;padding:5px 9px}
+.chips li{font-family:var(--sans);font-size:13px;line-height:1.35;color:#d2dfee;background:#16212e;border:1px solid var(--line2);border-radius:6px;padding:5px 10px}
 .footnote{margin-top:18px;font-family:var(--mono);font-size:11.5px;color:var(--dim)}
 
 /* ---------- credentials ---------- */
