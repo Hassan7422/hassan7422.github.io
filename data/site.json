@@ -27,7 +27,7 @@
     "items": [
       {
         "title": "Validation lives on the model, not only in the form.",
-        "detail": "The rules sit on the entity and the view model, so a request that skips the browser is checked the same way."
+        "detail": "The rules sit on the registration view model and on the book name, so a request that skips the browser is checked the same way."
       },
       {
         "title": "Admin-only actions are checked on the server, action by action.",

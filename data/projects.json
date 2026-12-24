@@ -70,7 +70,7 @@
         ],
         "diagram_notes": [
           "Authentication sits on AppUser through ASP.NET Core Identity, and the role check sits on the action, not on the view.",
-          "Validation sits on the model and the view models, and runs before the action body does."
+          "Validation sits on the registration view model and on the book name, and runs before the action body does."
         ],
         "figures": [
           {

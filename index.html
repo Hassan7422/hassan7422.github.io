@@ -123,7 +123,7 @@
                 </ol>
                 <ul class="dgram-notes">
                   <li>Authentication sits on AppUser through ASP.NET Core Identity, and the role check sits on the action, not on the view.</li>
-                  <li>Validation sits on the model and the view models, and runs before the action body does.</li>
+                  <li>Validation sits on the registration view model and on the book name, and runs before the action body does.</li>
                 </ul>
               </figure>
               <figure class="shot-fig">
@@ -213,7 +213,7 @@
         <ul class="practices">
           <li>
             <h3>Validation lives on the model, not only in the form.</h3>
-            <p>The rules sit on the entity and the view model, so a request that skips the browser is checked the same way.</p>
+            <p>The rules sit on the registration view model and on the book name, so a request that skips the browser is checked the same way.</p>
           </li>
           <li>
             <h3>Admin-only actions are checked on the server, action by action.</h3>
